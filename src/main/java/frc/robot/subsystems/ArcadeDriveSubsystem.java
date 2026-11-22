@@ -114,6 +114,6 @@ public class ArcadeDriveSubsystem extends SubsystemBase{
   }
   @Override
   public void simulationPeriodic(){
-    
+    //buranın mantığı anlamadım
   }
 }
