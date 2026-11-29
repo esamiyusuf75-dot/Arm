@@ -4,16 +4,15 @@
 
 package frc.robot;
 
-import frc.robot.commands.Autos;
-import frc.robot.commands.ExampleCommand;
+import frc.robot.Constants.driverConstants;
+import frc.robot.commands.ToggleArm;
 import frc.robot.subsystems.ArcadeDriveSubsystem;
 
+import frc.robot.subsystems.ArmSubsystem;
 
-import java.lang.ModuleLayer.Controller;
-
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
+import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj2.command.RunCommand;
+import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -22,15 +21,26 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  * subsystems, commands, and trigger mappings) should be declared here.
  */
 public class RobotContainer {
+  public final ArcadeDriveSubsystem arcadeDriveSubsystem = new ArcadeDriveSubsystem();
+  public final ArmSubsystem armSubsystem = new ArmSubsystem();
+  public final XboxController controller = new XboxController(driverConstants.kcontrollerCanId);
 
-
-
-  
   public RobotContainer() {
-
+    configureBindings(); 
   }
-
+    
   private void configureBindings() {
+    arcadeDriveSubsystem.setDefaultCommand(
+        new RunCommand(
+            () -> arcadeDriveSubsystem.arcadeDrive(
+                -controller.getLeftY(),
+                -controller.getRightX()
+            ),
+            arcadeDriveSubsystem
+        )
+    );
+    new JoystickButton(controller, XboxController.Button.kA.value)
+    .onTrue(new ToggleArm(armSubsystem));
 
   }
 

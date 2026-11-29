@@ -1,13 +1,14 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.TimedRobot;
-import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
+import org.littletonrobotics.junction.Logger;
 public class Robot extends TimedRobot {
   public Robot() {}
 
   @Override
-  public void robotPeriodic() {
+  public void robotInit() {
+    Logger.start();
   }
 
   @Override
